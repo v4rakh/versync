@@ -10,3 +10,7 @@ result
 
 ### Release ###
 CHANGELOG.md
+
+### AI ###
+.claude/*local*
+.agents/
