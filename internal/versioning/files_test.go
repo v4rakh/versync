@@ -98,7 +98,7 @@ func TestCurrent(t *testing.T) {
 		{
 			name:    "same line twice",
 			files:   map[string]string{"Chart.yaml": chart},
-			config:  "type: semver\nfiles:\n  - path: Chart.yaml\n    pattern: '^version: (\\S+)$'\n  - path: Chart.yaml\n    pattern: '^version: ([\\d.]+)$'\n",
+			config:  "type: semver\nfiles:\n  - path: Chart.yaml\n    pattern: '^version: (\\S+)$'\n  - path: ./Chart.yaml\n    pattern: '^version: ([\\d.]+)$'\n",
 			wantErr: "line 3 is matched by two patterns",
 		},
 		{
@@ -138,7 +138,7 @@ func TestCurrent(t *testing.T) {
 func TestSetKeepsTheRestOfEachFile(t *testing.T) {
 	gofile := "package meta\n\nconst (\n\tName    = \"app\"\n\tVersion = \"1.2.3\"\n)\n"
 	pkg := "{\n\t\"name\": \"app\",\n\t\"version\": \"1.2.3\",\n\t\"private\": true\n}\n"
-	config := chartConfig + `  - path: pkg.go
+	config := strings.Replace(chartConfig, "path: Chart.yaml", "path: ./Chart.yaml", 1) + `  - path: pkg.go
     pattern: '^\s*Version\s*=\s*"([^"]+)"$'
   - path: package.json
     pattern: '^\s*"version": "([^"]+)",$'

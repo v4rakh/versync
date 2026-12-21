@@ -77,7 +77,8 @@ func LoadConfig(path string) (Config, error) {
 		if re.NumSubexp() != 1 {
 			return Config{}, fmt.Errorf("%s: files[%d]: pattern needs exactly one capture group, has %d", path, i, re.NumSubexp())
 		}
-		locs = append(locs, Location{Path: f.Path, Pattern: re})
+		// Clean, so that one file spelled two ways, such as a.txt and ./a.txt, is read and written once.
+		locs = append(locs, Location{Path: filepath.Clean(f.Path), Pattern: re})
 	}
 	return Config{Type: c.Type, Scheme: scheme, Locations: locs}, nil
 }
