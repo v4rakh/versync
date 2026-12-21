@@ -1,0 +1,12 @@
+### Go ###
+bin/
+
+### Nix ###
+result
+
+### GoLand/Intellij ###
+.idea/
+*.iml
+
+### Release ###
+CHANGELOG.md

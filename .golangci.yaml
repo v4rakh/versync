@@ -1,0 +1,51 @@
+version: "2"
+run:
+  allow-parallel-runners: true
+linters:
+  default: none
+  enable:
+    - copyloopvar
+    - dupl
+    - errcheck
+    - errname
+    - exhaustive
+    - goconst
+    - gocyclo
+    - gosec
+    - govet
+    - importas
+    - ineffassign
+    - intrange
+    - makezero
+    - misspell
+    - nakedret
+    - nilerr
+    - nilnil
+    - perfsprint
+    - prealloc
+    - predeclared
+    - revive
+    - staticcheck
+    - unconvert
+    - unparam
+    - unused
+    - usetesting
+    - whitespace
+  settings:
+    dupl:
+      threshold: 200
+    errcheck:
+      exclude-functions:
+        - fmt.Fprintf
+        - fmt.Fprintln
+    revive:
+      rules:
+        - name: comment-spacings
+  exclusions:
+    generated: strict
+    paths:
+      - _test\.go
+formatters:
+  enable:
+    - gofmt
+    - goimports
