@@ -21,6 +21,14 @@ jobs:
       - uses: https://git.myservermanager.com/msm/forgejo-actions-commit-status@main
         name: Commit status
         id: status
+      - name: Push credentials
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.FORGE_TOKEN }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          git remote set-url origin "https://x-token:$TOKEN@${SERVER_URL#https://}/$REPOSITORY.git"
       - uses: https://git.myservermanager.com/msm/forgejo-actions-auto-release@main
         name: Auto release
         id: release
