@@ -10,6 +10,7 @@ versync [-config path] check
 versync [-config path] bump <step>
 versync [-config path] qualify <qualifier>
 versync [-config path] unqualify
+versync -version
 ```
 
 `-config` names the configuration file, `.versync.yaml` by default. The files it lists are relative to its directory.
@@ -85,7 +86,7 @@ dependencies current and updates the `vendorHash` in `flake.nix` along with them
 ## Releases
 
 1. Prepare a new MR to trunk with the following changes
-    * Adjust the version in `flake.nix`
+    * Adjust the version in `flake.nix` and `internal/meta/pkg.go`
     * Make sure `make clean dependencies checkstyle build-all test-coverage` is fine
     * Make sure `nix build` is fine (update `vendorHash` in `flake.nix` if it fails)
       ```shell
@@ -97,6 +98,6 @@ dependencies current and updates the `vendorHash` in `flake.nix` along with them
 3. Trigger the release job with the semantic version from the main trunk
 4. Generate changelog and attach it to the release (use `git-cliff`)
 5. Pull changes from trunk, prepare a new MR to trunk to prepare next version
-    * Adjust the version in `flake.nix` to the next semantic _patch_ version
+    * Adjust the version in `flake.nix` and `internal/meta/pkg.go` to the next semantic _patch_ version
     * Use `release/` as branch prefix and `release: prepare next cycle...` as commit message
 6. Merge to trunk

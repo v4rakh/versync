@@ -10,10 +10,12 @@ import (
 	"slices"
 	"strings"
 
+	"git.myservermanager.com/varakh/versync/internal/meta"
 	"git.myservermanager.com/varakh/versync/internal/versioning"
 )
 
 const usage = `usage: versync [-config path] <command>
+       versync -version
 
 commands:
   check                print the version
@@ -38,8 +40,13 @@ func run(args []string, stdout, stderr io.Writer) int {
 	flags.SetOutput(stderr)
 	flags.Usage = func() { fmt.Fprintln(stderr, usage) }
 	config := flags.String("config", versioning.ConfigFile, "path of the configuration file; the files it lists are relative to its directory")
+	showVersion := flags.Bool("version", false, "print the version of versync")
 	if err := flags.Parse(args); err != nil {
 		return 2
+	}
+	if *showVersion {
+		fmt.Fprintln(stdout, meta.Name, meta.Version)
+		return 0
 	}
 	args = flags.Args()
 	dir := filepath.Dir(*config)

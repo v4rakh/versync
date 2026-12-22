@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"git.myservermanager.com/varakh/versync/internal/meta"
 )
 
 const config = `type: semver
@@ -46,6 +48,7 @@ func TestRun(t *testing.T) {
 		{args: []string{"unqualify"}, chart: "1.2.3-SNAPSHOT", wantStdout: "1.2.3\n", wantChart: "1.2.3"},
 		{args: []string{"unqualify", "SNAPSHOT"}, chart: "1.2.3-SNAPSHOT", wantCode: 2, wantStderr: usage, wantChart: "1.2.3-SNAPSHOT"},
 		{args: []string{"qualify", "BETA"}, chart: "1.2", wantCode: 1, wantStderr: `"1.2" is not a version`, wantChart: "1.2"},
+		{args: []string{"-version"}, chart: "1.2", wantStdout: "versync " + meta.Version + "\n", wantChart: "1.2"},
 	}
 	for _, tt := range tests {
 		t.Run(strings.Join(tt.args, " ")+" "+tt.chart, func(t *testing.T) {

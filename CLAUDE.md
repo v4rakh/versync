@@ -46,4 +46,5 @@ through `flakehash`; by hand, take the hash from the error.
 - Conventional commits, also as branch prefixes (`feat/`, `fix/`, `chore/`, `ci/`).
 - Tests are table driven and black box (`package versioning_test`, `package semver_test`). Every behaviour change gets
   a test.
-- The release version lives only in `flake.nix`. See the README for the release steps.
+- The release version lives in `flake.nix` and `internal/meta/pkg.go`, which must hold the same version. See the README
+  for the release steps.
