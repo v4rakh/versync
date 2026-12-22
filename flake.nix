@@ -28,12 +28,15 @@
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages = with pkgs; [
+            curl
             git-cliff
             gnumake
             go
             golangci-lint
             govulncheck
             grype
+            jq
+            openssh
           ];
         };
       });
