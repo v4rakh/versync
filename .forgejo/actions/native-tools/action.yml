@@ -1,0 +1,10 @@
+runs:
+  using: "composite"
+  steps:
+    - name: Native - tools
+      shell: bash
+      run: |
+        nix develop --command bash -c 'echo "$PATH"' >> "$GITHUB_PATH"
+        # versync from this commit, so the release tooling runs the code under test
+        nix develop --command go build -o "${RUNNER_TEMP:?}/versync/versync" .
+        echo "$RUNNER_TEMP/versync" >> "$GITHUB_PATH"
