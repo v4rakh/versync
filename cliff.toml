@@ -55,9 +55,6 @@ commit_preprocessors = [
 commit_parsers = [
     { message = "^release", skip = true },
     { message = "^chore\\(deps.*\\)", group = "<!-- 2 -->🧪 Dependencies" },
-    { message = "^feat\\(deps.*\\)", group = "<!-- 2 -->🧪 Dependencies" },
-    { message = "^feat\\(deps.*\\)!", group = "<!-- 2 -->🧪 Dependencies" },
-    { message = "^fix\\(deps.*\\)", group = "<!-- 2 -->🧪 Dependencies" },
     { message = "^feat", group = "<!-- 0 -->🚀 Features" },
     { message = "^fix", group = "<!-- 1 -->🐛 Bug Fixes" },
     { message = "^chore|^ci", group = "<!-- 3 -->⚙️ Miscellaneous Tasks" },
@@ -72,3 +69,7 @@ filter_commits = true
 topo_order = false
 # sort the commits inside sections by oldest/newest order
 sort_commits = "oldest"
+
+[bump]
+# a breaking change raises the minor version while the major version is 0, as for features
+breaking_always_bump_major = false
