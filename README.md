@@ -85,19 +85,20 @@ dependencies current and updates the `vendorHash` in `flake.nix` along with them
 
 ## Releases
 
-1. Prepare a new MR to trunk with the following changes
-    * Adjust the version in `flake.nix` and `internal/meta/pkg.go`
-    * Make sure `make clean dependencies checkstyle build-all test-coverage` is fine
-    * Make sure `nix build` is fine (update `vendorHash` in `flake.nix` if it fails)
-      ```shell
-      nix build .#packages.x86_64-linux.default -L
-      nix build .#packages.aarch64-linux.default -L
-      ```
-    * Use `release/` as branch prefix and `release: prepare XYZ` as commit message
-2. Merge to trunk
-3. Trigger the release job with the semantic version from the main trunk
-4. Generate changelog and attach it to the release (use `git-cliff`)
-5. Pull changes from trunk, prepare a new MR to trunk to prepare next version
-    * Adjust the version in `flake.nix` and `internal/meta/pkg.go` to the next semantic _patch_ version
-    * Use `release/` as branch prefix and `release: prepare next cycle...` as commit message
-6. Merge to trunk
+The version in `flake.nix` and `internal/meta/pkg.go`, as `.versync.yaml` lists them, is always the version of the next
+release. On every push, the [version guard](https://git.myservermanager.com/msm/forgejo-actions-version-guard), run
+with versync built from the pushed commit, requires it to be the next patch after the last tag, unless the commits
+since then call for more: a `feat` or, while the major version is 0, a breaking change needs the next minor version.
+From 1.0.0 on, a breaking change needs the next major version. An MR that adds the first such commit since the last
+release raises the version itself with `go run . bump minor` or `go run . bump major`.
+
+The `release.yaml` workflow releases `main` through
+[auto-release](https://git.myservermanager.com/msm/forgejo-actions-auto-release):
+
+* every Monday at 04:00 UTC, if the pipeline passed on the latest commit of `main`, never a major version
+* when run by hand on `main`, majors included. It does not check the pipeline, so start it only on a green `main`
+
+It releases only if there are commits since the last tag that would appear in the changelog. It tags the current commit
+with the version from the files, keeping the `v` prefix of the last tag, raises them to the next patch in a
+`release: prepare next cycle` commit and pushes both. The same run then publishes the tag: the binaries and a Forgejo
+release with the changelog from `git-cliff`. Pushing a tag publishes nothing.

@@ -46,5 +46,6 @@ through `flakehash`; by hand, take the hash from the error.
 - Conventional commits, also as branch prefixes (`feat/`, `fix/`, `chore/`, `ci/`).
 - Tests are table driven and black box (`package versioning_test`, `package semver_test`). Every behaviour change gets
   a test.
-- The release version lives in `flake.nix` and `internal/meta/pkg.go`, which must hold the same version. See the README
-  for the release steps.
+- Releases are automatic, from the version in the files `.versync.yaml` lists (`flake.nix`, `internal/meta/pkg.go`).
+  CI fails unless that version matches the commits since the last tag, so a `feat`, or a breaking change while the
+  major version is 0, needs `go run . bump minor` in the same MR. See the README.
