@@ -21,7 +21,7 @@
           pname = "versync";
           version = "0.1.1";
           src = ./.;
-          vendorHash = "sha256-i9/7BGDMvMIbVBaYM4cMUtLzK7m7ZEdsYuvOKlLzSAo=";
+          vendorHash = "sha256-DCp9LMbw8It+HtwVdcUkEV/zQGEzPjOaqSAUMRhKvEg=";
         };
       });
 
