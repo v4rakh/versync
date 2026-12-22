@@ -19,7 +19,7 @@
       packages = forAllSystems (pkgs: {
         default = pkgs.buildGoModule {
           pname = "versync";
-          version = "0.2.0";
+          version = "0.2.1";
           src = ./.;
           vendorHash = "sha256-DCp9LMbw8It+HtwVdcUkEV/zQGEzPjOaqSAUMRhKvEg=";
         };
